@@ -595,13 +595,6 @@ ALIGNED_ENTRY(unlock_a)
 
 /** Floating-point utility functions **/
 
-/* logb : real -> int
- * Extract the unbiased exponent pointed to by stdarg.
- */
-ALIGNED_ENTRY(logb_a)
-        /* DEPRECATED */
-        CONTINUE
-
 /* floor : real -> int
  * Return the nearest integer that is less or equal to the argument.
  * It is the caller's responsibility to make sure arg is in range.

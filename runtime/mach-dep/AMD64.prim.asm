@@ -558,11 +558,6 @@ ALIGNED_ENTRY(floor_a)
 	INC		(stdarg)
 	CONTINUE
 
-/* DEPRECATED, but required for linking */
-ALIGNED_ENTRY(logb_a)
-	/* DEPRECATED */
-	CONTINUE
-
 #define SIGN_MASK	IM(0x8000000000000000)
 #define EXP_MASK	IM(0x7ff0000000000000)
 #define NOT_EXP_MASK	IM(0x800fffffffffffff)

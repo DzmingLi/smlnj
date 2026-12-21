@@ -59,7 +59,6 @@ ASM_CLOSURE(create_r);
 ASM_CLOSURE(create_s);
 ASM_CLOSURE(create_v);
 ASM_CLOSURE(floor);
-ASM_CLOSURE(logb);              /* DEPRECATED */
 ASM_CLOSURE(scalb);
 ASM_CLOSURE(try_lock);          /* DEPRECATED */
 ASM_CLOSURE(unlock);            /* DEPRECATED */
@@ -173,7 +172,6 @@ void RecordGlobals ()
     RecordCSymbol ("RunVec.create_s",	PTR_CtoML(create_s_v+1));
     RecordCSymbol ("RunVec.create_v",	PTR_CtoML(create_v_v+1));
     RecordCSymbol ("RunVec.floor",	PTR_CtoML(floor_v+1));
-    RecordCSymbol ("RunVec.logb",	PTR_CtoML(logb_v+1));           /* DEPRECATED */
     RecordCSymbol ("RunVec.scalb",	PTR_CtoML(scalb_v+1));
     RecordCSymbol ("RunVec.try_lock",	PTR_CtoML(try_lock_v+1));       /* DEPRECATED */
     RecordCSymbol ("RunVec.unlock",	PTR_CtoML(unlock_v+1));         /* DEPRECATED */

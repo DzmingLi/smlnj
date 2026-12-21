@@ -104,6 +104,17 @@ Here is an update to the entry
 //====================================================================
 //== Recent updates
 
+== Changes since 2026.4
+
+//--------------------------------------------------------------------
+[2026-12-22]::
++
+Simplified the initial environment and the Basis Library to use the
+64-bit bindings directly, including the Basis 2004 compatibility library.
+Removed the obsolete 32-bit bootstrap modules and cross-build switches.
++
+owner:github.com/DzmingLi[Dzming Li]
+
 //====================================================================
 == Version 2026.4; 2026-12-11
 

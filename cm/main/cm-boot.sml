@@ -488,13 +488,8 @@ functor LinkCM (structure HostBackend : BACKEND) =
                                   List.app wr l;
                                   TextIO.closeOut s
                                 end
-                          val s = TextIO.openOut listfile
-                          fun wr str = TextIO.output (s, str ^ "\n")
-                          val n = length l
-                          fun maxsz (s, n) = Int.max (size s, n)
-                          val m = foldl maxsz 0 l
-			  in
-                            wrf (listfile, concat ["%", Int.toString n, " ", Int.toString m] :: l);
+                          in
+                            wrf (listfile, MkBootList.header l :: l);
                             wrf (linkargsfile, [concat [" @SMLboot=", listfile]]);
                             OS.Process.success
 			  end handle _ => OS.Process.failure

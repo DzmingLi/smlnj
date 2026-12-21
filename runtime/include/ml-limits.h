@@ -16,16 +16,6 @@
 #define DFLT_IMAGE		NULL
 #endif
 
-/* the maximum length of a boot-file pathname */
-#ifndef MAX_BOOT_PATH_LEN
-#  define MAX_BOOT_PATH_LEN	512
-#endif
-
-/* the maximum number of boot files */
-#ifndef MAX_NUM_BOOT_FILES
-#  define MAX_NUM_BOOT_FILES	1024
-#endif
-
 /** Default heap sizes **/
 #ifndef DFLT_NGENS
 #  define DFLT_NGENS	5

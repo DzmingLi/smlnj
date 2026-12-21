@@ -10,6 +10,13 @@ local
     type pid = PS.persstamp
 in
     structure MkBootList = struct
+        (* Runtime record ABI. Keep in sync with runtime/kernel/boot.c. *)
+        fun header items = let
+              val maxlen = foldl (fn (s, n) => Int.max (size s, n)) 0 items
+              in
+                concat ["%2:", Int.toString (length items), " ", Int.toString maxlen]
+              end
+
         datatype info =
 	    BININFO of BinInfo.info
 	  | SMLINFO of SmlInfo.info

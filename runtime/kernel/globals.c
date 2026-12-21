@@ -97,6 +97,9 @@ int		NumCRoots = 3;
 
 
 /* AllocGlobals:
+ * The order of these fields must match ASSEMBLYBOXED in
+ * system/smlnj/init/assembly.sig. Change both records in lockstep with
+ * the boot-list ABI and heap image version.
  */
 void AllocGlobals (ml_state_t *msp)
 {
@@ -104,7 +107,7 @@ void AllocGlobals (ml_state_t *msp)
     ml_val_t    CStruct;
 
   /* allocate the RunVec */
-#define RUNVEC_SZ	12
+#define RUNVEC_SZ       9
     ML_AllocWrite(msp,  0, MAKE_DESC(RUNVEC_SZ, DTAG_record));
     ML_AllocWrite(msp,  1, PTR_CtoML(array_v+1));
     ML_AllocWrite(msp,  2, PTR_CtoML(bind_cfun_v+1));
@@ -114,27 +117,20 @@ void AllocGlobals (ml_state_t *msp)
     ML_AllocWrite(msp,  6, PTR_CtoML(create_s_v+1));
     ML_AllocWrite(msp,  7, PTR_CtoML(create_v_v+1));
     ML_AllocWrite(msp,  8, PTR_CtoML(floor_v+1));
-    ML_AllocWrite(msp,  9, ML_unit);			/* logb_v is DEPRECATED */
-    ML_AllocWrite(msp, 10, PTR_CtoML(scalb_v+1));
-    ML_AllocWrite(msp, 11, ML_unit);			/* try_lock_v is DEPRECATED */
-    ML_AllocWrite(msp, 12, ML_unit);			/* unlock_v is DEPRECATED */
+    ML_AllocWrite(msp,  9, PTR_CtoML(scalb_v+1));
     RunVec = ML_Alloc(msp, RUNVEC_SZ);
 
   /* allocate the CStruct */
-#define CSTRUCT_SZ	12
+#define CSTRUCT_SZ      8
     ML_AllocWrite(msp,  0, MAKE_DESC(CSTRUCT_SZ, DTAG_record));
     ML_AllocWrite(msp,  1, RunVec);
     ML_AllocWrite(msp,  2, DivId);              /* DEPRECATED */
     ML_AllocWrite(msp,  3, OverflowId);
     ML_AllocWrite(msp,  4, SysErrId);
     ML_AllocWrite(msp,  5, ProfCurrent);
-    ML_AllocWrite(msp,  6, ML_unit);		/* PollEvent is DEPRECATED */
-    ML_AllocWrite(msp,  7, ML_unit);		/* PollFreq is DEPRECATED */
-    ML_AllocWrite(msp,  8, ML_unit);		/* MLPollHandler is DEPRECATED */
-    ML_AllocWrite(msp,  9, ML_unit);		/* ActiveProcs is DEPRECATED */
-    ML_AllocWrite(msp, 10, PervStruct);
-    ML_AllocWrite(msp, 11, MLSignalHandler);
-    ML_AllocWrite(msp, 12, ML_vector0);
+    ML_AllocWrite(msp,  6, PervStruct);
+    ML_AllocWrite(msp,  7, MLSignalHandler);
+    ML_AllocWrite(msp,  8, ML_vector0);
     CStruct = ML_Alloc(msp, CSTRUCT_SZ);
 
   /* allocate 1-elem SRECORD just containing the CStruct */

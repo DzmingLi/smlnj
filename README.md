@@ -46,43 +46,42 @@ Dependencies are automatically installed when using this method.
 
 ## Building From Source
 
-**_Note_**  The process for building the system from source code has
-changed from the legacy system.
+This branch uses runtime ABI 2. The records that implement `Assembly.A`
+and `Assembly` now have 9 and 8 fields respectively. Boot archives and
+heap images from the upstream 2026.4 release candidates use different
+field offsets. Keep the two installations in separate directories.
 
-If you want to build and install `smlnj` from source yourself, follow
-these steps:
+1. Start with a fresh checkout of this branch and initialize the pinned
+   LLVM submodule.
 
-1. Set `VERSION` to the version of **SML/NJ** that you want to build;
-   for example
-   ``` bash
-   VERSION=2026.2
+   ```sh
+   git submodule update --init --depth 1
    ```
 
-2. Clone the repository
-    ``` bash
-    git clone --depth 1 --branch v$VERSION --recurse-submodules https://github.com/smlnj/smlnj.git
-    ```
-    The `--depth` option limits the download to just one commit (*i.e.*, no
-    history), the `--branch` option specifies the version of the source
-    code that you are requesting, and the `--recurse-submodules` option is
-    necessary to fetch the customized version of the **LLVM** library that we
-    use.
+2. To generate a native boot archive, use the absolute path to a working
+   SML/NJ 2026.4-rc1 compiler in another tree, with ML-Yacc and ML-ULex
+   installed next to it. The `cleanup/modern-64` branch can build this
+   host using upstream boot files.
 
-3. build the installation
-    ``` bash
-    cd smlnj
-    ./build.sh
-    ```
-    Use `build.sh -h` to see the list of options accepted by the build script.
+   ```sh
+   ./system/bootstrap /absolute/path/to/host/bin/sml
+   ```
 
-    As of version 2025.1, the `build.sh` script will download the pre-compiled
-    boot files if they are not present.
+   Skip this step if you already have a matching ABI 2 archive. Place it
+   in the checkout root as `boot.amd64-unix.tgz` or `boot.arm64-unix.tgz`.
+   The bootstrap script only updates the header of a list it has just
+   compiled from this tree. Changing the header of an old boot archive
+   cannot update the field offsets in its code.
 
-    As before, you can modify the [`config/targets`](config/targets) file to
-    add/remove components from the build.
+3. Build the runtime, link the new system and run a smoke test.
 
-After successful running of the [`build.sh`](build.sh) script, `bin/sml` will
-be the interactive system.
+   ```sh
+   ./build.sh
+   bin/sml config/tests/native-64.sml
+   ```
+
+   Edit [config/targets](config/targets) before building to change the
+   optional components. Run `./build.sh -h` to see the build options.
 
 ## Recompiling the System
 

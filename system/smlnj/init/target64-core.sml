@@ -56,7 +56,6 @@ structure Core =
 	    type c_function = AA.c_function
 	    type word8array = AA.word8array
 	    type real64array = AA.word8array
-	    type spin_lock = AA.spin_lock
 
             val arrayP : (int, 'a) pair -> 'a array = cast AA.array
 	    val array : int * 'a -> 'a array = fn x => arrayP(PAIR x)
@@ -77,12 +76,8 @@ structure Core =
                      fn x => create_vP(PAIR x)
 
 	    val floor : real -> int = cast AA.floor
-	    val logb : real -> int = cast AA.logb			(* DEPRECATED *)
             val scalbP : (real, int) pair -> real = cast AA.scalb
 	    val scalb : real * int -> real = fn x => scalbP(PAIR x)
-
-	    val try_lock : spin_lock -> bool = cast AA.try_lock         (* DEPRECATED *)
-	    val unlock : spin_lock -> unit = cast AA.unlock             (* DEPRECATED *)
 
 	  end (* structure A *)
 

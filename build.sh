@@ -500,8 +500,12 @@ if [ -r "$HEAPDIR/sml.$HEAP_SUFFIX" ]; then
   fi
 else
   cd "$SMLNJ_ROOT" || exit 1
+  # Upstream release archives use the previous Assembly record layout.
+  if [ ! -d "$BOOT_FILES" ] && [ ! -r "$BOOT_ARCHIVE.tgz" ]; then
+    complain "Missing $BOOT_ARCHIVE.tgz for runtime ABI 2. Run ./system/bootstrap /path/to/bin/sml in a fresh checkout."
+  fi
   vsay "$cmd: unpack boot files ($BOOT_ARCHIVE)"
-  "$CONFIGDIR"/unpack "$SMLNJ_ROOT" "$BOOT_ARCHIVE"
+  "$CONFIGDIR"/unpack "$SMLNJ_ROOT" "$BOOT_ARCHIVE" || exit 1
   vsay "$cmd: extract $SMLNJ_ROOT/$BOOT_FILES/smlnj/basis"
   fish "$SMLNJ_ROOT/$BOOT_FILES/smlnj/basis"
 

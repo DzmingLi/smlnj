@@ -36,7 +36,7 @@
 #define ORDER		0x00112233
 
 /* heap image version identifier (date in mmddyyyy form) */
-#define IMAGE_MAGIC     0x08192026
+#define IMAGE_MAGIC     0x12212026
 
 /* blasted heap image version identifier (date in 00mmddyy form) */
 #define BLAST_MAGIC     0x08192026

@@ -26,7 +26,6 @@ structure Assembly :> ASSEMBLYBOXED =
 	type c_function = c_function
 	type word8array = word8array
 	type real64array = real64array
-	type spin_lock = spin_lock
 
 	fun array (x: object): object = cast x
 	fun bind_cfun (x: object): object = cast x
@@ -36,10 +35,7 @@ structure Assembly :> ASSEMBLYBOXED =
 	fun create_s (x: object): string = cast x
 	fun create_v (x: object): object = cast x
 	fun floor (x: object): object = cast x
-	fun logb (x: object): object = cast x			(* DEPRECATED *)
 	fun scalb (x: object): object = cast x
-	fun try_lock (x: spin_lock): object = cast x
-	fun unlock (x: spin_lock): object = cast x
       end
 
     exception Div
@@ -48,10 +44,6 @@ structure Assembly :> ASSEMBLYBOXED =
 
     val vector0 : 'a vector = cast()
     val profCurrent : int ref = cast()
-    val pollEvent : bool ref = cast()
-    val pollFreq : int ref = cast()
-    val pollHandler : (unit cont -> unit cont) ref = cast()
-    val activeProcs : int ref = cast()
     val pstruct : object ref = cast()
     val sighandler : ((int * int * unit cont) -> unit cont) ref = cast()
 

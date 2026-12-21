@@ -14,6 +14,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <ctype.h>
+#include <limits.h>
 #include "ml-base.h"
 #include "ml-limits.h"
 #include "cache-flush.h"
@@ -208,39 +209,26 @@ PVT ml_val_t BuildFileList (ml_state_t *msp, const char *bootlist, int *mbplp)
     FILE        *listF;
     ml_val_t    *fileNames = NULL;
     char        *nameBuf = NULL;
-    int         max_num_boot_files = MAX_NUM_BOOT_FILES;
-    int         max_boot_path_len = MAX_BOOT_PATH_LEN;
+    int         max_num_boot_files, max_boot_path_len;
     int         i, j, numFiles;
     ml_val_t    fileList;
-# define SIZE_BUF_LEN   128     /* this should be plenty for two numbers */
-    char        sizeBuf[SIZE_BUF_LEN];
-    char        c;
+    char        sizeBuf[128];
 
     numFiles = 0;
 
     listF = OpenBinFile (bootlist, FALSE);
 
     if (listF != NULL) {
-        c = getc (listF);
-        if (c == EOF) {
-            Die ("bootlist file \"%s\" is empty", bootlist);
+        /* The ABI prefix must match cm/bootstrap/mkbootlist.sml. An older
+         * compiler expects different offsets in RunVec and CStruct.
+         */
+        if ((fgets(sizeBuf, sizeof(sizeBuf), listF) == NULL)
+        ||  (sscanf(sizeBuf, "%%2:%d %d", &max_num_boot_files, &max_boot_path_len) != 2)
+        ||  (max_num_boot_files <= 0) || (max_boot_path_len <= 0)
+        ||  (max_boot_path_len > INT_MAX - 2)) {
+            Die ("incompatible boot list %s: rebuild boot files for runtime ABI 2\n", bootlist);
         }
-        if (c == '%') {
-            if (fgets (sizeBuf, SIZE_BUF_LEN, listF) != NIL(char *)) {
-              /* hardly any checking here... */
-                char *space = strchr (sizeBuf, ' ');
-                *space = '\0';
-                max_num_boot_files = strtoul(sizeBuf, NULL, 0);
-                max_boot_path_len = strtoul(space+1, NULL, 0) + 2;
-            }
-            else {
-                Die ("unable to read first line in \"%s\" after %%", bootlist);
-            }
-        }
-        else {
-          /* size spec is missing -- use defaults */
-            ungetc (c, listF);
-        }
+        max_boot_path_len += 2; /* newline and terminating NUL */
 
         *mbplp = max_boot_path_len; /* tell the calling function... */
 

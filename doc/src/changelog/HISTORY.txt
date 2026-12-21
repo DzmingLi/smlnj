@@ -109,6 +109,19 @@ Here is an update to the entry
 //--------------------------------------------------------------------
 [2026-12-21]::
 +
+Removed `logb`, `try_lock`, `unlock` and the unused polling and
+processor-count fields from the runtime records shared by C and SML.
+`RunVec` now has 9 fields and `CStruct` has 8.
++
+This change introduces *runtime ABI 2*. Earlier boot archives and heap
+images are incompatible. Use `system/bootstrap` with an existing SML/NJ
+2026.4-rc1 installation to generate a matching boot archive.
++
+owner:github.com/DzmingLi[Dzming Li]
+
+//--------------------------------------------------------------------
+[2026-12-21]::
++
 The compiler, initial environment and Basis libraries now target only
 64-bit machines. Removed the `Num64Cnv` pass that emulated 64-bit
 arithmetic and the 32-bit ML-NLFFI installation targets. The `Int32` and

@@ -1,0 +1,34 @@
+#!/bin/sh
+# Create the first native boot archive for the compact runtime records.
+# Use an installed compiler in a different tree, before running build.sh.
+set -eu
+
+if [ "$#" -ne 1 ]; then
+    echo "usage: $0 /absolute/path/to/bin/sml" >&2
+    exit 1
+fi
+host=$1
+case "$host" in
+    /*) ;;
+    *) echo "expected an absolute path to the host compiler" >&2; exit 1 ;;
+esac
+cd "$(dirname "$0")"
+eval "$(sh ../config/_arch-n-opsys)"
+boot=sml.boot.$ARCH-unix
+archive=../boot.$ARCH-unix.tgz
+if [ -e "$boot" ] || [ -e "sml.bin.$ARCH-unix" ] || [ -e "$archive" ]; then
+    echo "bootstrap requires a fresh source tree without bin or boot files" >&2
+    exit 1
+fi
+
+unset SMLNJ_HOME CM_PATHCONFIG CM_LOCAL_PATHCONFIG
+./cmb-make "$host"
+test -s "$boot/BOOTLIST" || { echo "no new BOOTLIST" >&2; exit 1; }
+
+# An older host compiles this tree's new Assembly signature, but still
+# writes the old header. Only stamp the list just produced in this tree.
+sed '1s/^%\([0-9][0-9]* [0-9][0-9]*\)$/%2:\1/' "$boot/BOOTLIST" > "$boot/BOOTLIST.new"
+grep -q '^%2:' "$boot/BOOTLIST.new" || { echo "unknown boot list format" >&2; exit 1; }
+mv "$boot/BOOTLIST.new" "$boot/BOOTLIST"
+tar -czf "$archive.tmp" "$boot"
+mv "$archive.tmp" "$archive"

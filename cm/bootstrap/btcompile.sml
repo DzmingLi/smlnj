@@ -337,12 +337,8 @@ functor BootstrapCompileFn (
                                            stablelibs
                         fun writeBootList s = let
                             fun wr str = TextIO.output (s, str ^ "\n")
-                            val numitems = length bootitems
-                            fun biggerlen (s, n) = Int.max (size s, n)
-                            val maxlen = foldl biggerlen 0 bootitems
                         in
-                            wr (concat ["%", Int.toString numitems,
-                                        " ", Int.toString maxlen]);
+                            wr (MkBootList.header bootitems);
                             app wr bootitems
                         end
                         fun writePid s i = let

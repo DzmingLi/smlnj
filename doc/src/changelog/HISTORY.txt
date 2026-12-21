@@ -104,6 +104,17 @@ Here is an update to the entry
 //====================================================================
 //== Recent updates
 
+== Changes since 2026.4
+
+//--------------------------------------------------------------------
+[2026-12-22]::
++
+Removed the `Num64Cnv` pass and the compiler's support for emulating
+64-bit arithmetic on 32-bit targets. Both AMD64 and Arm64 use native
+64-bit operations. The `Int32` and `Word32` interfaces are unchanged.
++
+owner:github.com/DzmingLi[Dzming Li]
+
 //====================================================================
 == Version 2026.4; 2026-12-11
 

@@ -586,11 +586,6 @@ L_create_r_gc:
         bl      saveregs
         b       CSYM(create_r_a)
 
-/* MP support is deprecated, but we need to these global symbols for linking */
-ALIGNED_ENTRY(try_lock_a)
-ALIGNED_ENTRY(unlock_a)
-	CONTINUE
-
 /**********************************************************************/
 
 /** Floating-point utility functions **/

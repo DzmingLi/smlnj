@@ -60,8 +60,6 @@ ASM_CLOSURE(create_s);
 ASM_CLOSURE(create_v);
 ASM_CLOSURE(floor);
 ASM_CLOSURE(scalb);
-ASM_CLOSURE(try_lock);          /* DEPRECATED */
-ASM_CLOSURE(unlock);            /* DEPRECATED */
 ASM_CLOSURE(handle);
 
 ASM_CONT(return);
@@ -173,8 +171,6 @@ void RecordGlobals ()
     RecordCSymbol ("RunVec.create_v",	PTR_CtoML(create_v_v+1));
     RecordCSymbol ("RunVec.floor",	PTR_CtoML(floor_v+1));
     RecordCSymbol ("RunVec.scalb",	PTR_CtoML(scalb_v+1));
-    RecordCSymbol ("RunVec.try_lock",	PTR_CtoML(try_lock_v+1));       /* DEPRECATED */
-    RecordCSymbol ("RunVec.unlock",	PTR_CtoML(unlock_v+1));         /* DEPRECATED */
 
   /* CStruct */
     RecordCSymbol ("CStruct.DivId",		DivId); /* FIXME: we can remove this */

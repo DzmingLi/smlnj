@@ -530,12 +530,6 @@ LABEL(L_create_v_large)
 	MOV	(IM(REQ_ALLOC_VECTOR),request_w)
 	JMP	(CSYM(set_request))
 
-/* MP support is deprecated, but we need to these global symbols for linking */
-ALIGNED_ENTRY(try_lock_a)
-ALIGNED_ENTRY(unlock_a)
-	CONTINUE
-
-
 /********************* Floating point functions. *********************/
 
 /* rounding modes (see Table 4-14 in the Instruction Set Reference) */

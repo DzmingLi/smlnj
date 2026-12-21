@@ -114,23 +114,6 @@ ALIGNED_ENTRY(sigh_resume)
 	MOV	(IM(REQ_SIG_RESUME), request_w)
 	JMP	(CSYM(set_request))
 
-/* pollh_return_a:
- * The return continuation for the ML poll handler.
- */
-ALIGNED_ENTRY(pollh_return_a)
-	MOV	(IM(REQ_POLL_RETURN), request_w)
-	MOV	(IM(ML_unit),stdlink)
-	MOV	(IM(ML_unit),stdclos)
-	MOV	(IM(ML_unit),pc)
-	JMP	(CSYM(set_request))
-
-/* pollh_resume:
- * Resume execution at the point at which a poll event occurred.
- */
-ALIGNED_ENTRY(pollh_resume)
-	MOV	(IM(REQ_POLL_RESUME), request_w)
-	JMP	(CSYM(set_request))
-
 /* handle:
  */
 ALIGNED_ENTRY(handle_a)

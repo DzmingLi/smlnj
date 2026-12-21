@@ -40,8 +40,6 @@ extern ml_val_t _Overflow_id0[];
 
 extern ml_val_t sigh_resume[];
 extern ml_val_t *sigh_return_c;
-extern ml_val_t pollh_resume[];
-extern ml_val_t *pollh_return_c;
 extern ml_val_t callc_v[];
 extern ml_val_t handle_v[];
 extern ml_val_t *return_c;

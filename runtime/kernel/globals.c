@@ -67,7 +67,6 @@ ASM_CLOSURE(handle);
 
 ASM_CONT(return);
 ASM_CONT(sigh_return);  /* QUESION: maybe this should be ASM_CLOSURE? */
-ASM_CONT(pollh_return);         /* DEPRECATED */
 
 
 /* A ref cell initialized to unit. */

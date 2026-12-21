@@ -23,8 +23,6 @@
 #define REQ_SIG_RESUME		12
 #define REQ_RAISE_OVERFLOW	13
 #define REQ_BUILD_LITERALS	14
-#define REQ_POLL_RETURN         15	/* DEPRECATED */
-#define REQ_POLL_RESUME         16	/* DEPRECATED */
 
 #endif /* !_ML_REQUEST_ */
 

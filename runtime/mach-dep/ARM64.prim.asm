@@ -157,23 +157,6 @@ ALIGNED_ENTRY(sigh_resume)
         mov     wreqId,IM(REQ_SIG_RESUME)       /* wreqId = REQ_SIG_RESUME */
         b       CSYM(set_request)
 
-/* pollh_return_a:
- * The return continuation for the ML poll handler.
- */
-ALIGNED_ENTRY(pollh_return_a)
-        mov     w3,IM(ML_unit)                  /* stdlink = UNIT */
-        mov     w2,IM(ML_unit)                  /* stdclos = UNIT */
-        mov     wpc,IM(ML_unit)                 /* pc = UNIT */
-        mov     wreqId,IM(REQ_POLL_RETURN)      /* wreqId = REQ_POLL_RETURN */
-        b       CSYM(set_request)
-
-/* pollh_resume:
- * Resume execution at the point at which a poll event occurred.
- */
-ALIGNED_ENTRY(pollh_resume)
-        mov     wreqId,IM(REQ_POLL_RESUME)      /* wreqId = REQ_POLL_RESUME */
-        b       CSYM(set_request)
-
 /* handle:
  */
 ALIGNED_ENTRY(handle_a)

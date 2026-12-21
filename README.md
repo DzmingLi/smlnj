@@ -58,17 +58,16 @@ field offsets. Keep the two installations in separate directories.
    git submodule update --init --depth 1
    ```
 
-2. To generate a native boot archive, use the absolute path to a working
-   SML/NJ 2026.4-rc1 compiler in another tree, with ML-Yacc and ML-ULex
-   installed next to it. The `cleanup/modern-64` branch can build this
-   host using upstream boot files.
+2. If you have a matching ABI 2 boot archive, put it in the checkout root
+   as `boot.amd64-unix.tgz` or `boot.arm64-unix.tgz` and continue to step 3.
+
+   To generate an archive from source, use a working SML/NJ 2026.4-rc1
+   compiler in a separate installation with ML-Yacc and ML-ULex.
 
    ```sh
    ./system/bootstrap /absolute/path/to/host/bin/sml
    ```
 
-   Skip this step if you already have a matching ABI 2 archive. Place it
-   in the checkout root as `boot.amd64-unix.tgz` or `boot.arm64-unix.tgz`.
    The bootstrap script only updates the header of a list it has just
    compiled from this tree. Changing the header of an old boot archive
    cannot update the field offsets in its code.

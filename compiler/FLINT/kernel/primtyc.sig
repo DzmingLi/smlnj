@@ -32,7 +32,6 @@ signature PRIM_TYC =
     val ptc_pointer : primtyc	(* raw runtime-system pointer; include C functions *)
     val ptc_barray : primtyc    (* word8array and chararray *)
     val ptc_rarray : primtyc    (* real64array *)
-    val ptc_slock  : primtyc
 
   (* these do not have corresponding primitive types from BasicTypes *)
     val ptc_enum   : primtyc

@@ -154,8 +154,6 @@ structure BasicTypes : BASICTYPES =
 
     val objectTycon = mkPrimTyc("object", 0, T.NO)
 
-    val spin_lockTycon = mkPrimTyc("spin_lock", 0, T.NO)
-
   (*** predefined datatypes ***)
     val alpha = T.IBOUND 0
 

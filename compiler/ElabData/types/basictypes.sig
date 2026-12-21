@@ -82,7 +82,6 @@ signature BASICTYPES =
     val ccontTycon : Types.tycon
 
     val objectTycon : Types.tycon
-    val spin_lockTycon : Types.tycon
 
     val recordTy : (Types.label * Types.ty) list -> Types.ty
     val tupleTy : Types.ty list -> Types.ty

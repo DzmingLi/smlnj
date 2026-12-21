@@ -74,7 +74,6 @@ structure PrimEnv : PRIM_ENV =
 (* REAL32: real32array *)
 (* TODO: real64vector *)
 	    ("real64array", BT.real64arrayTycon),
-	    ("spin_lock", BT.spin_lockTycon),
 	    ("string", BT.stringTycon),
             ("chararray", BT.chararrayTycon),
 	    ("char", BT.charTycon),

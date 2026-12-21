@@ -44,17 +44,6 @@ extern ml_val_t callc_v[];
 extern ml_val_t handle_v[];
 extern ml_val_t *return_c;
 
-extern ml_val_t _MLPollHandler[];
-#define MLPollHandler PTR_CtoML(_MLPollHandler+1)
-
-/** polling and MP references **/
-extern ml_val_t _PollFreq0[];
-#define PollFreq PTR_CtoML(_PollFreq0+1)
-extern ml_val_t _PollEvent0[];
-#define PollEvent PTR_CtoML(_PollEvent0+1)
-extern ml_val_t _ActiveProcs0[];
-#define ActiveProcs PTR_CtoML(_ActiveProcs0+1)
-
 /* Initialize the C function list */
 extern void InitCFunList ();
 /* Record the C symbols that are visible to SML */

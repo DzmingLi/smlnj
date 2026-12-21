@@ -72,10 +72,6 @@ ASM_CONT(sigh_return);  /* QUESION: maybe this should be ASM_CLOSURE? */
 REFCELL(_ProfCurrent);
 REFCELL(_PervStruct);
 REFCELL(_MLSignalHandler);
-REFCELL(_MLPollHandler);        /* DEPRECATED */
-REFCELL(_PollEvent0);           /* DEPRECATED */
-REFCELL(_PollFreq0);            /* DEPRECATED */
-REFCELL(_ActiveProcs0);         /* DEPRECATED */
 
 ml_val_t		RunTimeCompUnit = ML_unit;
 
@@ -180,10 +176,6 @@ void RecordGlobals ()
     RecordCSymbol ("CStruct.MLSignalHandler",	MLSignalHandler);
     RecordCSymbol ("CStruct.vector0",		ML_vector0);
     RecordCSymbol ("CStruct.profCurrent",	ProfCurrent);
-    RecordCSymbol ("CStruct.MLPollHandler",     MLPollHandler); /* DEPRECATED */
-    RecordCSymbol ("CStruct.pollEvent",		PollEvent);     /* DEPRECATED */
-    RecordCSymbol ("CStruct.pollFreq",		PollFreq);      /* DEPRECATED */
-    RecordCSymbol ("CStruct.activeProcs",	ActiveProcs);   /* DEPRECATED */
 
   /* null string */
     RecordCSymbol ("string0",			ML_string0);
